@@ -3,6 +3,7 @@ Graphical grid logic and image loading adapted from Eddie Sharick's YouTube tuto
 and 
 """
 import pygame
+import chess
 from sys import exit
 
 board = [
@@ -26,6 +27,20 @@ def load_images():
     pieces = ['wP', 'wR', 'wN', 'wB', 'wQ', 'wK', 'bP', 'bR', 'bN', 'bB', 'bQ', 'bK']
     for piece in pieces:
         IMGS[piece] = pygame.transform.scale(pygame.image.load(f"images/{piece}.png"), (S_SIZE,S_SIZE))
+
+def grid_to_square(row, col):
+
+    rank = (DIM - 1) - row
+    file  = col 
+
+    return chess.square(file, rank)
+
+def square_to_grid(squ):
+
+    row = (DIM - 1) - chess.square_rank(squ)
+    col = chess.square_file(squ)
+
+    return (row, col)
 
 def main():
     
