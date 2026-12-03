@@ -6,15 +6,6 @@ import pygame
 import chess
 from sys import exit
 
-board = [
-    ["bR","bN","bB","bQ","bK","bB","bN","bR"],
-    ["bP","bP","bP","bP","bP","bP","bP","bP"],
-    ["..","..","..","..","..","..","..",".."],
-    ["..","..","..","..","..","..","..",".."],
-    ["..","..","..","..","..","..","..",".."],
-    ["..","..","..","..","..","..","..",".."],
-    ["wP","wP","wP","wP","wP","wP","wP","wP"],
-    ["wR","wN","wB","wQ","wK","wB","wN","wR"]]
 
 DIM = 8
 WIDTH = 650
@@ -24,9 +15,9 @@ S_SIZE = HEIGHT // DIM
 IMGS = {}
 
 def load_images():
-    pieces = ['wP', 'wR', 'wN', 'wB', 'wQ', 'wK', 'bP', 'bR', 'bN', 'bB', 'bQ', 'bK']
-    for piece in pieces:
-        IMGS[piece] = pygame.transform.scale(pygame.image.load(f"images/{piece}.png"), (S_SIZE,S_SIZE))
+    pieces = {'P':'wP', 'R':'wR', 'N':'wN', 'B':'wB', 'Q':'wQ', 'K':'wK', 'p':'bP', 'r':'bR', 'n':'bN', 'b':'bB', 'q':'bQ', 'k':'bK'}
+    for piece, fname in pieces.items():
+        IMGS[piece] = pygame.transform.scale(pygame.image.load(f"images/{fname}.png"), (S_SIZE,S_SIZE))
 
 def grid_to_square(row, col):
 
@@ -43,7 +34,8 @@ def square_to_grid(squ):
     return (row, col)
 
 def main():
-    
+
+    board = chess.Board()
     pygame.init()
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
     pygame.display.set_caption("CS50x Chess")
@@ -54,15 +46,15 @@ def main():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 exit()
-        draw_gamestate(screen)
+        draw_gamestate(screen, board)
         pygame.display.flip()
         clock.tick(60)
 
-def draw_gamestate(screen):
+def draw_gamestate(screen, board):
     
     draw_board(screen)
 
-    draw_pieces(screen)
+    draw_pieces(screen, board)
 
 def draw_board(screen):
     clrs = [pygame.Color((235, 236, 208)), pygame.Color((119, 149, 86))]
@@ -72,11 +64,12 @@ def draw_board(screen):
             clr = clrs[((r + c)%2)]
             pygame.draw.rect(screen, clr, pygame.Rect(c*S_SIZE, r*S_SIZE, S_SIZE, S_SIZE))
 
-def draw_pieces(screen):
+def draw_pieces(screen, board):
     for r in range(DIM):
         for c in range(DIM):
-            piece = board[r][c]
-            if piece != "..":
+            piece = board.piece_at(grid_to_square(r, c))
+            if piece is not None:
+                piece = piece.symbol()
                 screen.blit(IMGS[piece],(c*S_SIZE, r*S_SIZE))
 
 
