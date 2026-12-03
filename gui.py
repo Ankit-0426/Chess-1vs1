@@ -72,6 +72,24 @@ def draw_pieces(screen, board):
                 piece = piece.symbol()
                 screen.blit(IMGS[piece],(c*S_SIZE, r*S_SIZE))
 
+def try_move(board, st_sq, en_sq, promo=None):
+
+    move = chess.Move(st_sq, en_sq, promo)
+
+    if move in board.legal_moves:
+        board.push(move)
+        return True
+
+    elif promo is None:
+        p_move = chess.Move(st_sq, en_sq, chess.QUEEN)
+
+        if p_move in board.legal_moves:
+            board.push(p_move)
+            return True
+
+    return False
+        
+
 
 if __name__ == "__main__":
     main()
